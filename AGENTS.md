@@ -1,7 +1,7 @@
 # meridian-us-treasury
 
 The US Treasury's daily interest rates as an Open Meridian data plugin, in
-Python on the open-meridian SDK (0.35.2, contract v29). It runs beside a
+Python on the open-meridian SDK (0.38.0, contract 31). It runs beside a
 sidecar in a Meridian deployment and puts each business day's par yield
 curve, real par yield curve and bill rates into the deployment's lake as
 rates (the lake's rates slice), each curve one referential record and its
@@ -130,7 +130,7 @@ and subscribe to comes from the roles `pyproject.toml` declares under
   reports what it reaches (`self.report_external_accounts`, at start and
   when that changes), an admin of the plugin links each on its own Manage
   page (`self.link_external_account(..., acting_for=request.caller.header)`,
-  the accounts offered from `self.read_accounts_for_linking`), and which are
+  the accounts offered from `self.list_accounts`), and which are
   linked is the plugin's account scope (`plugin.account_scope()`, its
   `links`), read rather than kept. The template does exactly this: Setup
   links `reference-1`, and the Accounts page opens a statement for a linked
@@ -164,7 +164,7 @@ and subscribe to comes from the roles `pyproject.toml` declares under
   heartbeat). Build no summary page or tiles of your own; report figures
   only where the plugin has work worth counting.
 - **Hear what the plugin's roles hear in each role's class** (SDK 0.35), an
-  `on_<row>` method per row (`on_custodial_position_updated`), the classes
+  `on_<row>` method per row (`on_custodial_position_changed`), the classes
   registered with `meridian.run(roles=[...])`, and keep nothing of it: the SDK
   reads the store on every start and after any gap, loss or broken stream,
   handing what it read on as `heard.caught_up`. A handler sees each change
