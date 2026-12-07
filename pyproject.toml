@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "us-treasury"
-version = "0.4.1"
+version = "0.5.0"
 description = "The US Treasury's daily par yield curve, real par yield curve and bill rates, into an Open Meridian deployment's lake"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
